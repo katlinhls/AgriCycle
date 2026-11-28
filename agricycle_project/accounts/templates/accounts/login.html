@@ -1,0 +1,35 @@
+{% extends "accounts/base.html" %}
+{% block title %}Log In | AgriCycle{% endblock %}
+
+{% block content %}
+<h2 class="card-title">Welcome Back!</h2>
+<p class="card-sub">Log in to your AgriCycle account</p>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  <div class="field">
+    <i class="bi bi-envelope-fill"></i>
+    {{ form.email }}
+  </div>
+  {% for e in form.email.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+  <div class="field">
+    <i class="bi bi-lock-fill"></i>
+    {{ form.password }}
+    <i class="bi bi-eye toggle-pw"></i>
+  </div>
+  {% for e in form.password.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+  <div class="row-between">
+    <label class="check">{{ form.remember }} Remember me</label>
+    <a href="#" class="link">Forgot Password?</a>
+  </div>
+
+  <button type="submit" class="btn btn-primary"><i class="bi bi-box-arrow-in-right"></i> Log In</button>
+
+
+
+  <p class="switch">Don't have an account? <a href="{% url 'register_user' %}" class="link">Create an Account</a></p>
+</form>
+{% endblock %}

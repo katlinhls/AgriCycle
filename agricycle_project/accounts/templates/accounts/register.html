@@ -1,0 +1,48 @@
+{% extends "accounts/base.html" %}
+{% block title %}Create Account | AgriCycle{% endblock %}
+
+{% block content %}
+<h2 class="card-title">Create an Account</h2>
+<p class="card-sub">Join AgriCycle and be part of our agricultural recovery community.</p>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  <div class="grid-2">
+    <div>
+      <div class="field"><i class="bi bi-person-fill"></i>{{ form.full_name }}</div>
+      {% for e in form.full_name.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+      <div class="field"><i class="bi bi-envelope-fill"></i>{{ form.email }}</div>
+      {% for e in form.email.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+      <div class="field"><i class="bi bi-telephone-fill"></i>{{ form.contact_number }}</div>
+      {% for e in form.contact_number.errors %}<p class="error">{{ e }}</p>{% endfor %}
+    </div>
+
+    <div>
+      <div class="field"><i class="bi bi-house-fill"></i>{{ form.address }}</div>
+      {% for e in form.address.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+      <div class="field"><i class="bi bi-people-fill"></i>{{ form.account_type }}</div>
+      {% for e in form.account_type.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+      <div class="field">
+        <i class="bi bi-lock-fill"></i>{{ form.password }}
+        <i class="bi bi-eye toggle-pw"></i>
+      </div>
+      {% for e in form.password.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+      <div class="field">
+        <i class="bi bi-lock-fill"></i>{{ form.confirm_password }}
+        <i class="bi bi-eye toggle-pw"></i>
+      </div>
+      {% for e in form.confirm_password.errors %}<p class="error">{{ e }}</p>{% endfor %}
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary"><i class="bi bi-person-plus-fill"></i> Create Account</button>
+
+  <p class="switch">Already have an account? <a href="{% url 'login_user' %}" class="link">Log In</a></p>
+</form>
+{% endblock %}
